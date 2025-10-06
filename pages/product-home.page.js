@@ -8,7 +8,7 @@ exports.productHomePage = class ProductHome {
   }
 
   navigateToProducthome() {
-    return this.page.goto("https://practicesoftwaretesting.com/");
+    return this.page.goto("https://practicesoftwaretesting.com");
   }
 
   getPriceSlider() {

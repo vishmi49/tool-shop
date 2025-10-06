@@ -1,4 +1,4 @@
-const { Agent } = require("http");
+const { expect } = require("@playwright/test");
 
 class FavoritesPage {
   constructor(page) {
@@ -7,11 +7,14 @@ class FavoritesPage {
   getPageTitle() {
     return this.page.locator('[data-test="page-title"]');
   }
-  getProductName(productId) {
-    return this.page.locator(
-      `[data-test="favorite-${productId}"] [data-test="product-name"]`
-    );
+  getProductName(productName) {
+    return this.page.locator(`img[alt="${productName}"]`);
+  }
+  getDeleteButton() {
+    return this.page.locator('[data-test="delete"]');
+  }
+  getEmptyFavoritesMessage() {
+    return this.page.locator(".col");
   }
 }
-
 module.exports = { FavoritesPage };

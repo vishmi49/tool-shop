@@ -1,9 +1,9 @@
 const { expect } = require("@playwright/test");
 
-exports.accountPage = class AccountPage {
+class AccountPage {
   constructor(page) {
     this.page = page;
-    this.accountName = page.locator("id=menu");
+    this.accountName = page.locator("#menu");
   }
 
   getAccountName() {
@@ -25,4 +25,6 @@ exports.accountPage = class AccountPage {
   getMyFavoritesMenu() {
     return this.page.locator('[data-test="nav-my-favorites"]');
   }
-};
+}
+
+module.exports = { AccountPage };
