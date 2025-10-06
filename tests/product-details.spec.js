@@ -1,8 +1,9 @@
 const { test, expect } = require("@playwright/test");
 const { ProductDetailsPage } = require("../pages/product-details.page");
 const { productHomePage } = require("../pages/product-home.page");
-const { favoritesPage } = require("../pages/favorites.page");
-const { accountPage } = require("../pages/account.page");
+const { FavoritesPage } = require("../pages/favorites.page");
+const { AccountPage } = require("../pages/account.page");
+const { ItemCartPage } = require("../pages/item-cart-page");
 
 const Util = require("../support/util");
 
@@ -11,12 +12,14 @@ test.describe("Product Details Page Tests", () => {
   let productHome;
   let favoritesPage;
   let accountPage;
+  let itemCartPage;
 
   test.beforeEach(async ({ page }) => {
     productHome = new productHomePage(page);
     productDetailsPage = new ProductDetailsPage(page);
-    favoritesPage = new favoritesPage(page);
-    accountPage = new accountPage(page);
+    favoritesPage = new FavoritesPage(page);
+    accountPage = new AccountPage(page);
+    itemCartPage = new ItemCartPage(page);
 
     const email = "customer3@practicesoftwaretesting.com";
     const password = "pass123";
@@ -80,6 +83,7 @@ test.describe("Product Details Page Tests", () => {
     );
 
     expect(productDetailsPage.getCartQuantity()).toHaveText("1");
+    await Util.removeProductsFromCart(page, productName);
   });
 
   test("should add product to favorites", async ({ page }) => {
@@ -89,9 +93,15 @@ test.describe("Product Details Page Tests", () => {
     await productDetailsPage.getAddToFavoritesButton().click();
     await expect(productDetailsPage.getToastMessage()).toBeVisible();
     expect(productDetailsPage.getToastMessage()).toHaveText(
-      " Product added to your favorites list."
+      "Product added to your favorites list."
     );
     page.goto("https://practicesoftwaretesting.com/account/favorites");
-    await favoritesPage.getProductName().first().waitFor({ state: "visible" });
+    await favoritesPage
+      .getProductName(productName)
+      .first()
+      .waitFor({ state: "visible" });
+
+    await expect(favoritesPage.getEmptyFavoritesMessage()).toBeVisible();
+    await Util.removeFavorites(page);
   });
 });
